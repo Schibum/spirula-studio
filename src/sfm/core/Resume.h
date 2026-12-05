@@ -34,6 +34,10 @@ inline constexpr const char* kDir = ".resume";
 inline constexpr const char* kExtractSig = "extract.sig";
 inline constexpr const char* kMatchSig = "match.sig";
 inline constexpr const char* kMatchJournal = "matches.part";
+// The journal of the last finished matching, kept beside its matches.bin (same
+// images, same signature as match.sig): --reuse-matches grow takes the pairs of
+// images a later run still has from it, rejected ones included.
+inline constexpr const char* kMatchDone = "matches.done";
 // The extraction signature's line naming the image folder, as given.
 inline constexpr const char* kSignedImages = "images=";
 

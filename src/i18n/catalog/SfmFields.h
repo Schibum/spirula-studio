@@ -3213,19 +3213,19 @@ SS_MSG(reuse_features_help,
     TR("Çıktı klasöründe zaten olan öznitelikler: auto onları yapan ayarlar aynı kaldıkça yeniden kullanır, keep neyle yapılmış olursa olsun yeniden kullanır, redo yeniden çıkarır"));
 
 SS_MSG(reuse_matches_help,
-    EN("- auto: reuse matches.bin if features and matching settings are unchanged.\n- keep: reuse for unchanged features regardless of matching settings."),
-    JA("- auto：特徴と照合設定が同じなら matches.bin を再利用。\n- keep：特徴が同じなら照合設定に関係なく再利用。"),
-    ZH_HANS("- auto：特征和匹配设置未变时复用 matches.bin。\n- keep：特征未变时复用，不考虑匹配设置。"),
-    ZH_HANT("- auto：特徵與比對設定未變時重用 matches.bin。\n- keep：特徵未變時重用，不考慮比對設定。"),
-    KO("- auto: 특징과 매칭 설정이 같으면 matches.bin 재사용.\n- keep: 특징이 같으면 매칭 설정과 무관하게 재사용."),
-    DE("- auto: matches.bin bei unveränderten Merkmalen und Matching-Einstellungen nutzen.\n- keep: bei unveränderten Merkmalen nutzen, Matching-Einstellungen egal."),
-    FR("- auto : réutiliser matches.bin si caractéristiques et réglages de mise en correspondance inchangés.\n- keep : réutiliser si caractéristiques inchangées, quels que soient les réglages."),
-    ES("- auto: reutiliza matches.bin si rasgos y ajustes de emparejamiento no cambian.\n- keep: reutiliza con rasgos sin cambios, al margen de los ajustes."),
-    PT("- auto: reutiliza matches.bin se características e definições de correspondência não mudarem.\n- keep: reutiliza com características iguais, quaisquer que sejam as definições."),
-    IT("- auto: riusa matches.bin se caratteristiche e impostazioni di abbinamento non cambiano.\n- keep: riusa con caratteristiche invariate, a prescindere dalle impostazioni."),
-    NL("- auto: gebruik matches.bin bij ongewijzigde kenmerken en matchinstellingen.\n- keep: hergebruik bij dezelfde kenmerken, ongeacht matchinstellingen."),
-    RU("- auto: использовать matches.bin, если признаки и настройки сопоставления не менялись.\n- keep: использовать при тех же признаках независимо от настроек."),
-    TR("- auto: özellikler ve eşleştirme ayarları aynıysa matches.bin’i yeniden kullanır.\n- keep: özellikler aynıysa ayarlara bakmadan yeniden kullanır."));
+    EN("- auto: reuse matches.bin if features and matching settings are unchanged.\n- keep: reuse for unchanged features regardless of matching settings.\n- grow: as auto; over a changed image set, pairs of images the last matching had too (same features) keep its verdict, only pairs with a new image are verified."),
+    JA("- auto：特徴と照合設定が同じなら matches.bin を再利用。\n- keep：特徴が同じなら照合設定に関係なく再利用。\n- grow：auto と同じ。画像が変わった場合、前回の照合にもあった画像（特徴が同じ）のペアはその結果を使い、新しい画像を含むペアだけ検証。"),
+    ZH_HANS("- auto：特征和匹配设置未变时复用 matches.bin。\n- keep：特征未变时复用，不考虑匹配设置。\n- grow：同 auto；图像集变化时，上次匹配中也有的图像（特征相同）之间的像对沿用其结果，只验证含新图像的像对。"),
+    ZH_HANT("- auto：特徵與比對設定未變時重用 matches.bin。\n- keep：特徵未變時重用，不考慮比對設定。\n- grow：同 auto；影像集變化時，上次比對中也有的影像（特徵相同）之間的影像對沿用其結果，只驗證含新影像的影像對。"),
+    KO("- auto: 특징과 매칭 설정이 같으면 matches.bin 재사용.\n- keep: 특징이 같으면 매칭 설정과 무관하게 재사용.\n- grow: auto 와 같음. 이미지 집합이 바뀌면 지난 매칭에도 있던 이미지(같은 특징)의 쌍은 그 결과를 쓰고, 새 이미지가 든 쌍만 검증."),
+    DE("- auto: matches.bin bei unveränderten Merkmalen und Matching-Einstellungen nutzen.\n- keep: bei unveränderten Merkmalen nutzen, Matching-Einstellungen egal.\n- grow: wie auto; bei geänderter Bildmenge behalten Paare von Bildern, die das letzte Matching auch hatte (gleiche Merkmale), dessen Urteil, nur Paare mit einem neuen Bild werden geprüft."),
+    FR("- auto : réutiliser matches.bin si caractéristiques et réglages de mise en correspondance inchangés.\n- keep : réutiliser si caractéristiques inchangées, quels que soient les réglages.\n- grow : comme auto ; si les images changent, les paires d'images déjà présentes (mêmes caractéristiques) gardent leur verdict, seules les paires avec une nouvelle image sont vérifiées."),
+    ES("- auto: reutiliza matches.bin si rasgos y ajustes de emparejamiento no cambian.\n- keep: reutiliza con rasgos sin cambios, al margen de los ajustes.\n- grow: como auto; si cambian las imágenes, los pares de imágenes que ya estaban (mismos rasgos) conservan su veredicto y solo se verifican los pares con una imagen nueva."),
+    PT("- auto: reutiliza matches.bin se características e definições de correspondência não mudarem.\n- keep: reutiliza com características iguais, quaisquer que sejam as definições.\n- grow: como auto; se as imagens mudarem, pares de imagens já presentes (mesmas características) mantêm o veredito e só pares com uma imagem nova são verificados."),
+    IT("- auto: riusa matches.bin se caratteristiche e impostazioni di abbinamento non cambiano.\n- keep: riusa con caratteristiche invariate, a prescindere dalle impostazioni.\n- grow: come auto; se le immagini cambiano, le coppie di immagini già presenti (stesse caratteristiche) tengono il verdetto e si verificano solo le coppie con un'immagine nuova."),
+    NL("- auto: gebruik matches.bin bij ongewijzigde kenmerken en matchinstellingen.\n- keep: hergebruik bij dezelfde kenmerken, ongeacht matchinstellingen.\n- grow: als auto; bij een gewijzigde beeldenset houden paren van beelden die de vorige matching ook had (zelfde kenmerken) hun oordeel, alleen paren met een nieuw beeld worden geverifieerd."),
+    RU("- auto: использовать matches.bin, если признаки и настройки сопоставления не менялись.\n- keep: использовать при тех же признаках независимо от настроек.\n- grow: как auto; при изменённом наборе снимков пары уже бывших снимков (те же признаки) сохраняют прежний результат, проверяются только пары с новым снимком."),
+    TR("- auto: özellikler ve eşleştirme ayarları aynıysa matches.bin’i yeniden kullanır.\n- keep: özellikler aynıysa ayarlara bakmadan yeniden kullanır.\n- grow: auto gibi; görüntü kümesi değişince önceki eşleştirmede de olan görüntülerin (aynı özellikler) çiftleri kararını korur, yalnızca yeni görüntülü çiftler doğrulanır."));
 
 SS_MSG(check_help,
     EN("With --resume: report how far each model agrees with the two-view "

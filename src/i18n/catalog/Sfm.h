@@ -1028,6 +1028,21 @@ SS_MSG(match_resuming,
     RU("Пар, уже проверенных прошлым запуском: {0}/{1} — продолжаем с этого места."),
     TR("Önceki çalıştırmanın doğruladığı çift: {0}/{1} -- oradan devam ediliyor."));
 
+SS_MSG(match_grow_reused,
+    EN("Pairs the last matching verified between images this run still has: {0}, {1} of them kept -- only pairs with a new image are verified (--reuse-matches grow)."),
+    JA("前回の照合が、今回も残る画像の間で検証したペア: {0}（うち採用 {1}）。新しい画像を含むペアだけ検証します（--reuse-matches grow）。"),
+    ZH_HANS("上次匹配在本次仍有的图像之间验证过的像对：{0}，其中保留 {1}；只验证含新图像的像对（--reuse-matches grow）。"),
+    ZH_HANT("上次比對在本次仍有的影像之間驗證過的影像對：{0}，其中保留 {1}；只驗證含新影像的影像對（--reuse-matches grow）。"),
+    KO("지난 매칭이 이번에도 있는 이미지 사이에서 검증한 쌍: {0}, 그중 채택 {1}. 새 이미지가 든 쌍만 검증합니다(--reuse-matches grow)."),
+    DE("Vom letzten Matching zwischen weiterhin vorhandenen Bildern geprüfte Paare: {0}, davon behalten {1} -- nur Paare mit einem neuen Bild werden geprüft (--reuse-matches grow)."),
+    FR("Paires vérifiées par la dernière mise en correspondance entre images toujours présentes : {0}, dont {1} conservées -- seules les paires avec une nouvelle image sont vérifiées (--reuse-matches grow)."),
+    ES("Pares que el último emparejamiento verificó entre imágenes que siguen: {0}, {1} conservados; solo se verifican los pares con una imagen nueva (--reuse-matches grow)."),
+    PT("Pares que o último pareamento verificou entre imagens ainda presentes: {0}, {1} mantidos -- só pares com uma imagem nova são verificados (--reuse-matches grow)."),
+    IT("Coppie che l'ultimo abbinamento ha verificato tra immagini ancora presenti: {0}, {1} tenute -- si verificano solo le coppie con un'immagine nuova (--reuse-matches grow)."),
+    NL("Paren die de vorige matching verifieerde tussen beelden die er nog zijn: {0}, waarvan {1} behouden -- alleen paren met een nieuw beeld worden geverifieerd (--reuse-matches grow)."),
+    RU("Пар, проверенных прошлым сопоставлением между оставшимися снимками: {0}, из них сохранено {1} — проверяются только пары с новым снимком (--reuse-matches grow)."),
+    TR("Önceki eşleştirmenin hâlâ olan görüntüler arasında doğruladığı çift: {0}, {1} tanesi tutuldu -- yalnızca yeni görüntülü çiftler doğrulanıyor (--reuse-matches grow)."));
+
 SS_MSG(match_reusing_matches,
     EN("Matching is already done: pairs kept: {0}, from {1}"),
     JA("照合は完了済みです。残っているペア: {0}（{1} から）"),

@@ -2206,9 +2206,48 @@ int matchFeatureDir(const std::string& featdir, const SfmConfig& cfg, PairMode m
         res && verify &&
         resume::readJournal(journal_path, res->signature, db.images, done_kept, done_keys,
                             stats.putative);
+    // --reuse-matches grow: the previous solve's verdicts on pairs of images this
+    // run still has (same name, same number of features: the kept feature file),
+    // as if a journal of this run had them. Only pairs with a new image are
+    // verified -- an SfM rescue adds frames to a set matched minutes before.
+    if (!resumed_verify && res && verify && !res->grow_images.empty()) {
+        std::unordered_map<uint64_t, TwoViewMatches> old_kept;
+        std::vector<uint64_t> old_done;
+        uint64_t old_putative = 0;
+        if (resume::readJournal(res->dir / resume::kMatchDone, res->grow_signature,
+                                res->grow_images, old_kept, old_done, old_putative)) {
+            std::unordered_map<std::string, uint32_t> now_at;
+            for (uint32_t i = 0; i < (uint32_t)n_images; i++) now_at[db.images[i].name] = i;
+            std::vector<int64_t> map(res->grow_images.size(), -1);
+            for (size_t i = 0; i < res->grow_images.size(); i++) {
+                const auto it = now_at.find(res->grow_images[i].name);
+                if (it != now_at.end() &&
+                    db.images[it->second].num_features == res->grow_images[i].num_features)
+                    map[i] = it->second;
+            }
+            for (uint64_t key : old_done) {
+                const int64_t a = map[(uint32_t)(key >> 32)], b = map[(uint32_t)key];
+                // pair lists hold (lower, higher); names keep their order when
+                // images are added, so a pair the other way round is not ours
+                if (a < 0 || b < 0 || a >= b) continue;
+                const uint64_t nk = resume::pairKey((uint32_t)a, (uint32_t)b);
+                done_keys.push_back(nk);
+                const auto it = old_kept.find(key);
+                if (it == old_kept.end()) continue;
+                TwoViewMatches tvm = std::move(it->second);
+                tvm.image1 = (uint32_t)a;
+                tvm.image2 = (uint32_t)b;
+                done_kept.emplace(nk, std::move(tvm));
+            }
+            if (!done_keys.empty())
+                L::out(Tag::Match, M::match_grow_reused,
+                       {(long long)done_keys.size(), (long long)done_kept.size()});
+        }
+    }
+    const bool grown = !resumed_verify && !done_keys.empty();
     std::set<uint64_t> done_set(done_keys.begin(), done_keys.end());
     std::vector<std::pair<uint32_t, uint32_t>> todo;
-    if (resumed_verify && !done_set.empty()) {
+    if ((resumed_verify || grown) && !done_set.empty()) {
         for (const auto& p : pairs)
             if (!done_set.count(resume::pairKey(p.first, p.second))) todo.push_back(p);
         L::out(Tag::Match, M::match_resuming,
@@ -2454,6 +2493,22 @@ int matchFeatureDir(const std::string& featdir, const SfmConfig& cfg, PairMode m
         }
         resume::MatchJournal journal;
         if (res) journal.open(journal_path, res->signature, resumed_verify);
+        // A grown run's journal starts with what it took over, so its matches.done
+        // carries every verdict to the round after it.
+        if (grown && journal.armed()) {
+            for (uint64_t key : done_keys) {
+                const uint32_t a = (uint32_t)(key >> 32), b = (uint32_t)key;
+                const auto it = done_kept.find(key);
+                if (it == done_kept.end()) {
+                    journal.record(a, b, 0, 0, nullptr, nullptr, 4, 0);
+                } else {
+                    const MatchList& m = it->second.matches;
+                    journal.record(a, b, it->second.config, (uint32_t)m.size(), &m.data()->idx1,
+                                   &m.data()->idx2, sizeof(FeatureMatch), (uint32_t)m.size());
+                }
+            }
+            journal.flush();
+        }
         vopt.journal = &journal;
         // The rig-mate pass below verifies pairs only this pass's results name.
         // Its bound is counted in now, so the bar jumps forward when the
@@ -2775,6 +2830,7 @@ AutoResult run_auto(SfmConfig& cfg, const AutoInputs& in) {
     if (cfg.reuse_matches == "redo") {
         resume::forget(rdir / resume::kMatchSig);
         resume::forget(rdir / resume::kMatchJournal);
+        resume::forget(rdir / resume::kMatchDone);
         resume::forget(rdir / "pairs.bin");
     }
     // Kept whatever made them only over the very files they index: a feature
@@ -2830,6 +2886,20 @@ AutoResult run_auto(SfmConfig& cfg, const AutoInputs& in) {
             db = MatchesDatabase();
         }
     }
+    if (!reused_matches) {
+        // --reuse-matches grow: the last finished matching's verdicts (its journal and the
+        // image list of its matches.bin) for the pairs of images this run still has
+        if (cfg.reuse && cfg.reuse_matches == "grow" && !old_match.empty() &&
+            fs::exists(rdir / resume::kMatchDone, rm_ec) && fs::exists(matchpath, rm_ec)) {
+            try {
+                mres.grow_images = readMatches(matchpath.string()).images;
+                mres.grow_signature = old_match;
+            } catch (const std::exception& e) {
+                L::warn(Tag::Match, M::match_reuse_failed, {e.what()});
+                mres.grow_images.clear();
+            }
+        }
+    }
     if (reused_matches) {
         if (!current) L::out(Tag::Match, M::match_kept_other_settings, {matchpath.string()});
         L::out(Tag::Match, M::match_reusing_matches,
@@ -2844,8 +2914,12 @@ AutoResult run_auto(SfmConfig& cfg, const AutoInputs& in) {
     double t_match = now() - t0;
     if (!reused_matches) {
         writeMatches(matchpath.string(), db);
-        // matches.bin says everything the journal and the pair list did, and
-        // the journal is the same size again.
+        // matches.bin says everything the journal and the pair list did; the journal
+        // stays only as matches.done, for a later run over more images (--reuse-matches
+        // grow), which also needs the pairs it rejected.
+        resume::forget(rdir / resume::kMatchDone);
+        if (cfg.reuse && fs::exists(rdir / resume::kMatchJournal, rm_ec))
+            fs::rename(rdir / resume::kMatchJournal, rdir / resume::kMatchDone, rm_ec);
         resume::forget(rdir / resume::kMatchJournal);
         resume::forget(rdir / "pairs.bin");
         if (cfg.reuse) resume::store(rdir / resume::kMatchSig, mres.signature);

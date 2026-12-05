@@ -185,6 +185,10 @@ int extractDirectory(const std::string& imagedir, const std::filesystem::path& o
 struct MatchResume {
     std::filesystem::path dir;
     std::string signature;
+    // --reuse-matches grow: the images and signature of the finished matching
+    // whose journal (resume::kMatchDone) this run takes pairs from. Empty: none.
+    std::vector<ImageEntry> grow_images;
+    std::string grow_signature;
 };
 
 // Every features.bin under `featdir`, in the sorted order that fixes the image
