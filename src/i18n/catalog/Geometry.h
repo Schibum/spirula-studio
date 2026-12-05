@@ -378,6 +378,32 @@ SS_MSG(opt_image_exposure,
        "tipik bir fotoğraftan koyu olan her görüntüyü yükseltir; ya da bir durak "
        "sayısı verin."));
 
+SS_MSG(opt_recon_dir,
+    EN("The COLMAP model whose frames get maps, relative to the dataset or "
+       "absolute. Default: the model with the most images."),
+    JA("マップを作成するフレームの COLMAP モデル。データセットからの相対パス"
+       "または絶対パス。既定: 画像が最も多いモデル。"),
+    ZH_HANS("为其帧生成贴图的 COLMAP 模型，相对于数据集或绝对路径。默认：图像最多的模型。"),
+    ZH_HANT("為其影格產生貼圖的 COLMAP 模型，相對於資料集或絕對路徑。預設：影像最多的模型。"),
+    KO("맵을 만들 프레임의 COLMAP 모델. 데이터셋 기준 상대 경로 또는 절대 경로. "
+       "기본값: 이미지가 가장 많은 모델."),
+    DE("Das COLMAP-Modell, dessen Bilder Karten bekommen, relativ zum Datensatz "
+       "oder absolut. Standard: das Modell mit den meisten Bildern."),
+    FR("Le modèle COLMAP dont les images reçoivent des cartes, relatif au jeu de "
+       "données ou absolu. Par défaut : le modèle avec le plus d'images."),
+    ES("El modelo COLMAP cuyos fotogramas reciben mapas, relativo al conjunto o "
+       "absoluto. Por defecto: el modelo con más imágenes."),
+    PT("O modelo COLMAP cujos quadros recebem mapas, relativo ao conjunto ou "
+       "absoluto. Padrão: o modelo com mais imagens."),
+    IT("Il modello COLMAP i cui fotogrammi ricevono mappe, relativo al set o "
+       "assoluto. Predefinito: il modello con più immagini."),
+    NL("Het COLMAP-model waarvan de frames kaarten krijgen, relatief aan de "
+       "dataset of absoluut. Standaard: het model met de meeste beelden."),
+    RU("Модель COLMAP, для кадров которой строятся карты, относительно набора "
+       "или абсолютный путь. По умолчанию: модель с наибольшим числом снимков."),
+    TR("Karelerine harita üretilecek COLMAP modeli; veri kümesine göre ya da "
+       "mutlak yol. Varsayılan: en çok görüntüsü olan model."));
+
 SS_MSG(opt_every,
     EN("Maps only for every n-th frame, by file name; frames of one name in "
        "several camera folders stay together. 1 (default) maps all."),

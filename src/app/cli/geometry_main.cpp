@@ -71,6 +71,9 @@ struct Options {
     // Relative to the dataset, or absolute: a capture reconstructed from
     // photos read where they are keeps its images outside the dataset folder.
     std::string image_dir = "images";
+    // --colmap-recon-dir: the model whose frames get maps, relative to the dataset or absolute
+    // (the trainer's flag of the same name). Empty: the largest model, as the trainer picks it.
+    std::string recon_dir;
     std::string model = "moge2-vitb";
     // The written maps' longest side, and Metric3D's inference size on top of
     // that (metric3d/README.md). A ceiling on one face, not on the frame.
@@ -120,6 +123,7 @@ void usage() {
         std::fprintf(stderr, "    %s\n", l.c_str());
     std::fprintf(stderr, "\n%s\n", G::head_options.get());
     help_row("--image-dir <dir>", G::opt_image_dir);
+    help_row("--colmap-recon-dir <dir>", G::opt_recon_dir);
     help_row("--model <id|file>", G::opt_model);
     help_row("--install <id>", G::opt_install);
     help_row("--max-size <n>", G::opt_max_size);
@@ -975,6 +979,7 @@ int spirula_geometry_main(int argc, char** argv) {
         if (a == "--help" || a == "-h") { usage(); return 0; }
         else if (a == "--check") return self_check();
         else if (a == "--image-dir") o.image_dir = next();
+        else if (a == "--colmap-recon-dir") o.recon_dir = next();
         else if (a == "--model") o.model = next();
         else if (a == "--install") o.install = next();
         else if (a == "--max-size") o.max_size = std::atoi(next());
@@ -1074,6 +1079,7 @@ int spirula_geometry_main(int argc, char** argv) {
         DatasetParserConfig cfg;
         cfg.require_image_files = false;   // the point cloud is not our business
         cfg.image_dir = o.image_dir;
+        cfg.recon_dir = o.recon_dir;
         cfg.probe_image_size = probe_image_size;
         const ParsedDataset ds = parse_dataset(o.dataset, cfg, "");
         const int64_t N = ds.num_cameras;
